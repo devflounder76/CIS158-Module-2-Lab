@@ -1,0 +1,56 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+/* 
+Your program should prompt the user for the following input :
+
+Total miles driven in the commute
+Miles per gallon which your vehicle gets
+Cost per gallon of gasoline
+Parking fees per day
+Toll Cost per day
+The program should calculate and output:
+
+Number of gallons of gas required for the commute
+Cost of gasoline for the commute
+Total cost of commute(gasoline, parking fees, tolls)
+Cost per person if you carpool with one other person
+Cost per person if you carpool with two other people
+Cost per person if you carpool with three other people
+*/
+
+// Function to round up to the nearest second decimal
+double roundUpToTwoDecimals(double value) {
+	return std::ceil(value * 100.0) / 100.0;
+}
+
+int main() {
+	double milesDriven, milesPerGallon, costPerGallon, parkingFees, tollCost;
+	// Prompt user for input
+	cout << "Enter total miles driven in the commute: ";
+	cin >> milesDriven;
+	cout << "Enter miles per gallon which your vehicle gets: ";
+	cin >> milesPerGallon;
+	cout << "Enter cost per gallon of gasoline: ";
+	cin >> costPerGallon;
+	cout << "Enter parking fees per day: ";
+	cin >> parkingFees;
+	cout << "Enter toll cost per day: ";
+	cin >> tollCost;
+	// Calculate gallons of gas required
+	double gallonsRequired = milesDriven / milesPerGallon;
+	// Calculate cost of gasoline
+	double costOfGasoline = gallonsRequired * costPerGallon;
+	// Calculate total cost of commute
+	double totalCost = costOfGasoline + parkingFees + tollCost;
+    // Output results
+    cout << "Number of gallons of gas required for the commute: " << roundUpToTwoDecimals(gallonsRequired) << endl;
+    cout << "Cost of gasoline for the commute: $" << roundUpToTwoDecimals(costOfGasoline) << endl;
+    cout << "Total cost of commute (gasoline, parking fees, tolls): $" << roundUpToTwoDecimals(totalCost) << endl;
+    // Cost per person if carpooling
+    for (int i = 1; i <= 3; ++i) {
+        cout << "Cost per person if you carpool with " << i << (i == 1 ? " other person: $" : " other people: $") << roundUpToTwoDecimals(totalCost / (i + 1)) << endl;
+    }
+    return 0;
+}
